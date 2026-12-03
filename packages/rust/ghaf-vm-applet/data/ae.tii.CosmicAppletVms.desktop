@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Exec=cosmic-applet-vms
+Categories=COSMIC;
+Keywords=COSMIC;Applet;VM;Virtual;Machines;CPU;Memory;
+Name=Virtual machines
+Comment=Show the state and resource use of each VM
+Icon=computer-symbolic
+StartupNotify=true
+Terminal=false
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicShrinkable=true
+X-CosmicHoverPopup=Auto
+X-OverflowPriority=10

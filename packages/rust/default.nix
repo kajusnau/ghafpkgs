@@ -16,6 +16,7 @@
   };
   ghaf-kill-switch = callPackage ./ghaf-kill-switch { inherit crane; };
   ghaf-usb-passthrough-applet = callPackage ./ghaf-usb-passthrough-applet { inherit crane; };
+  ghaf-vm-applet = callPackage ./ghaf-vm-applet { inherit crane; };
   ghaf-mem-manager = callPackage ./ghaf-mem-manager { inherit crane; };
   ghaf-nw-packet-forwarder = callPackage ./ghaf-nw-packet-forwarder { inherit crane; };
 }
