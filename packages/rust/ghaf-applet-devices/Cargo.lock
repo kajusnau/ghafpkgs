@@ -1888,7 +1888,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "ghaf-device-applet"
+name = "ghaf-applet-devices"
 version = "0.1.0"
 dependencies = [
  "clap",

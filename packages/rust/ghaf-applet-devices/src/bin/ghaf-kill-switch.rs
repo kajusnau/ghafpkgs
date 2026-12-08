@@ -8,8 +8,8 @@
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
-use ghaf_device_applet::DEFAULT_PORT;
-use ghaf_device_applet::killswitch::{self, Device};
+use ghaf_applet_devices::DEFAULT_PORT;
+use ghaf_applet_devices::killswitch::{self, Device};
 use tracing_subscriber::EnvFilter;
 
 #[derive(Parser)]

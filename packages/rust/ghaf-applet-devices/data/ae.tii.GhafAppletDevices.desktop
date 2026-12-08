@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Exec=cosmic-applet-devices
+Exec=ghaf-applet-devices
 Categories=COSMIC;
 Keywords=COSMIC;Applet;Privacy;Killswitch;USB;Passthrough;Devices;
-Name=Devices
+Name=Ghaf devices
 Comment=Block devices and choose which VM each device is passed through to
-Icon=ghaf-device-applet-symbolic
+Icon=ghaf-applet-devices-symbolic
 StartupNotify=true
 Terminal=false
 NoDisplay=true

@@ -12,7 +12,7 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 #[command(about = "Device passthrough and privacy panel applet for Ghaf")]
 struct Args {
     /// Device manager (vhotplug) vsock port
-    #[arg(long, default_value_t = ghaf_device_applet::DEFAULT_PORT)]
+    #[arg(long, default_value_t = ghaf_applet_devices::DEFAULT_PORT)]
     port: u32,
     /// Log level of this applet: off, error, warn, info, debug, trace.
     /// Libraries (libcosmic, iced, ...) always log at warn and above.
@@ -24,7 +24,7 @@ fn main() -> cosmic::iced::Result {
     let args = Args::parse();
     tracing_subscriber::fmt()
         .with_env_filter(EnvFilter::new(format!(
-            "warn,ghaf_device_applet={}",
+            "warn,ghaf_applet_devices={}",
             args.loglevel
         )))
         // The journal adds its own timestamps and does not render colors.
@@ -34,5 +34,5 @@ fn main() -> cosmic::iced::Result {
 
     tracing::info!("Starting device applet with version {VERSION}");
 
-    ghaf_device_applet::run(args.port)
+    ghaf_applet_devices::run(args.port)
 }
