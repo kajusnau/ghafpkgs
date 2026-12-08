@@ -74,7 +74,7 @@ writeShellApplication {
           echo ""
           echo "Automatically update dependencies for all packages in the repository."
           echo "Run it after bumping the flake inputs (nix flake update): Rust packages"
-          echo "using libcosmic are pinned to the libcosmic of nixpkgs' cosmic-settings."
+          echo "using libcosmic are pinned to the libcosmic of nixpkgs' cosmic-applets."
           echo ""
           echo "OPTIONS:"
           echo "  -u, --upgrade    Upgrade source dependencies (not just lock files)"
@@ -191,10 +191,11 @@ writeShellApplication {
     }
 
     # COSMIC applets must use the libcosmic of the COSMIC release they run
-    # under, or they read theme/config keys that the desktop does not provide.
-    # Revisions of nixpkgs' cosmic-settings, set in main().
+    # under, as its native applets do: a newer one reads theme/config keys the
+    # desktop does not provide, an older one lacks fixes the desktop relies on.
+    # Cargo.lock of nixpkgs' cosmic-applets and its libcosmic, set in main().
+    COSMIC_LOCK=""
     LIBCOSMIC_REV=""
-    COSMIC_PANEL_REV=""
 
     # Packages skipped because their libcosmic pin could not be resolved
     SKIPPED_FILE=$(mktemp)
@@ -204,13 +205,25 @@ writeShellApplication {
       grep -A2 "^name = \"$2\"$" "$1" | grep -oP 'source = "git\+[^#"]*#\K[0-9a-f]+' | head -1
     }
 
-    # Pin libcosmic (and cosmic-panel, if used) in the current Rust package
+    # Pin libcosmic and the git crates it needs in the current Rust package
+    #
+    # Its dependencies follow branches that may have moved on since, so pinning
+    # libcosmic alone can fail to resolve. Start from the native applets' lock
+    # file instead and update only the crates.io dependencies.
     pin_libcosmic() {
-      log "$YELLOW" "Pinning libcosmic to ''${LIBCOSMIC_REV:0:7} (nixpkgs cosmic-settings)..."
-      cargo update -p libcosmic --precise "$LIBCOSMIC_REV" || return 1
-      if grep -q 'name = "cosmic-panel-config"' Cargo.lock; then
-        cargo update -p cosmic-panel-config --precise "$COSMIC_PANEL_REV" || return 1
-      fi
+      log "$YELLOW" "Pinning libcosmic to ''${LIBCOSMIC_REV:0:7} (nixpkgs cosmic-applets)..."
+      cat "$COSMIC_LOCK" > Cargo.lock || return 1
+      cargo update --workspace || return 1
+
+      local crates
+      mapfile -t crates < <(awk -F'"' '
+        /^name = / { name = $2 }
+        /^version = / { version = $2 }
+        /^source = "registry/ { print name "@" version }
+      ' Cargo.lock)
+      cargo update "''${crates[@]}" || return 1
+
+      [[ "$(lock_rev Cargo.lock libcosmic)" == "$LIBCOSMIC_REV" ]]
     }
 
     # Function to refresh crane outputHashes in a Rust package's default.nix
@@ -561,10 +574,10 @@ writeShellApplication {
 
       if grep -rqs --include=Cargo.lock 'name = "libcosmic"' "$repo_root/packages"; then
         local cosmic_src
-        cosmic_src=$(nix build --no-link --print-out-paths --inputs-from "$repo_root" nixpkgs#cosmic-settings.src)
-        LIBCOSMIC_REV=$(lock_rev "$cosmic_src/Cargo.lock" libcosmic)
-        COSMIC_PANEL_REV=$(lock_rev "$cosmic_src/Cargo.lock" cosmic-panel-config)
-        log "$GREEN" "COSMIC applets will be pinned to nixpkgs cosmic-settings: libcosmic ''${LIBCOSMIC_REV:0:7}, cosmic-panel ''${COSMIC_PANEL_REV:0:7}"
+        cosmic_src=$(nix build --no-link --print-out-paths --inputs-from "$repo_root" nixpkgs#cosmic-applets.src)
+        COSMIC_LOCK="$cosmic_src/Cargo.lock"
+        LIBCOSMIC_REV=$(lock_rev "$COSMIC_LOCK" libcosmic)
+        log "$GREEN" "COSMIC applets will be pinned to nixpkgs cosmic-applets: libcosmic ''${LIBCOSMIC_REV:0:7}"
       fi
 
       # Look for packages directory
