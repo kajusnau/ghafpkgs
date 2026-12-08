@@ -7,6 +7,7 @@
 }:
 {
   ghaf-applet-devices = callPackage ./ghaf-applet-devices { inherit crane; };
+  ghaf-applet-monitor = callPackage ./ghaf-applet-monitor { inherit crane; };
   ghaf-fortivpn = callPackage ./ghaf-fortivpn {
     inherit crane ghafFortivpnSrc;
     component = "gui";
