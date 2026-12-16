@@ -6,6 +6,7 @@
   ghafFortivpnSrc,
 }:
 {
+  ghaf-applet-devices = callPackage ./ghaf-applet-devices { inherit crane; };
   ghaf-fortivpn = callPackage ./ghaf-fortivpn {
     inherit crane ghafFortivpnSrc;
     component = "gui";
@@ -14,7 +15,6 @@
     inherit crane ghafFortivpnSrc;
     component = "service";
   };
-  ghaf-device-applet = callPackage ./ghaf-device-applet { inherit crane; };
   ghaf-mem-manager = callPackage ./ghaf-mem-manager { inherit crane; };
   ghaf-nw-packet-forwarder = callPackage ./ghaf-nw-packet-forwarder { inherit crane; };
 }

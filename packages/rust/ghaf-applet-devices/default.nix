@@ -15,7 +15,7 @@ let
     strictDeps = true;
 
     # Add metadata from Cargo.toml
-    pname = "ghaf-device-applet";
+    pname = "ghaf-applet-devices";
     version = "0.1.0";
 
     # Links the libraries libcosmic dlopen()s and wraps the binary with the
@@ -81,7 +81,7 @@ let
   );
 
   # Build the actual application
-  ghaf-device-applet = craneLib.buildPackage (
+  ghaf-applet-devices = craneLib.buildPackage (
     commonArgs
     // {
       inherit cargoArtifacts;
@@ -91,8 +91,7 @@ let
       };
 
       postInstall = ''
-        mv "$out/bin/ghaf-device-applet" "$out/bin/cosmic-applet-devices"
-        install -Dm644 data/ae.tii.CosmicAppletDevices.desktop -t $out/share/applications
+        install -Dm644 data/ae.tii.GhafAppletDevices.desktop -t $out/share/applications
         install -Dm644 data/icons/scalable/status/*.svg -t $out/share/icons/hicolor/scalable/status
       '';
 
@@ -110,9 +109,9 @@ let
           "x86_64-linux"
           "aarch64-linux"
         ];
-        mainProgram = "cosmic-applet-devices";
+        mainProgram = "ghaf-applet-devices";
       };
     }
   );
 in
-ghaf-device-applet
+ghaf-applet-devices

@@ -18,8 +18,8 @@ use crate::config;
 use crate::devices::{self, DeviceId, Entry};
 use crate::killswitch;
 
-const ICON: &str = "ghaf-device-applet-symbolic";
-const ICON_ATTENTION: &str = "ghaf-device-applet-alert-symbolic";
+const ICON: &str = "ghaf-applet-devices-symbolic";
+const ICON_ATTENTION: &str = "ghaf-applet-devices-alert-symbolic";
 const PRIVACY_ICON: &str = "security-high-symbolic";
 const POPUP_MAX_HEIGHT: f32 = 600.0;
 /// Just wide enough for "Privacy mode" with its icon and toggle; the passthrough
@@ -44,7 +44,7 @@ const SECONDARY_ALPHA: f32 = 0.7;
 const NOTIFICATION_TIMEOUT_MS: u32 = 10_000;
 
 pub fn run(port: u32) -> cosmic::iced::Result {
-    cosmic::applet::run::<DeviceApplet>(port)
+    cosmic::applet::run::<AppletDevices>(port)
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -73,7 +73,7 @@ pub enum Message {
     Event(Event),
 }
 
-pub struct DeviceApplet {
+pub struct AppletDevices {
     core: Core,
     port: u32,
     popup: Option<window::Id>,
@@ -94,7 +94,7 @@ pub struct DeviceApplet {
     command_error: Option<String>,
 }
 
-impl Application for DeviceApplet {
+impl Application for AppletDevices {
     type Executor = cosmic::SingleThreadExecutor;
     type Flags = u32;
     type Message = Message;
@@ -420,7 +420,7 @@ impl Application for DeviceApplet {
     }
 }
 
-impl DeviceApplet {
+impl AppletDevices {
     /// New devices are offered once; unchosen ones stay detached in the list.
     fn leave_new_devices(&mut self) {
         self.unassigned.extend(self.pending.drain());
