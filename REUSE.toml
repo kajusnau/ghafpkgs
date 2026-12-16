@@ -38,6 +38,8 @@ path = [
   "packages/rust/ghaf-mem-manager/Cargo.lock",
   "packages/rust/ghaf-nw-packet-forwarder/Cargo.lock",
   "packages/rust/ghaf-nw-packet-forwarder/flake.lock",
+  "packages/rust/ghaf-applet-monitor/Cargo.lock",
+  "packages/rust/ghaf-applet-monitor/data/ae.tii.GhafAppletMonitor.desktop",
   "packages/update-deps/README.md",
   "SECURITY.md"
 ]
