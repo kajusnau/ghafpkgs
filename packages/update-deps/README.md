@@ -81,12 +81,12 @@ pinned source and recomputes Git hashes from both Cargo lockfiles. A full
 FortiVPN hash changes together.
 
 ### COSMIC Applets (libcosmic)
-A COSMIC applet has to use the same libcosmic as the COSMIC desktop it runs on,
-otherwise it reads theme and config keys the desktop does not provide. For every
-Rust package whose `Cargo.lock` contains `libcosmic`, the plain `cargo update` is
-therefore followed by pinning `libcosmic` (and `cosmic-panel-config`, if present)
-to the revisions in the `Cargo.lock` of `cosmic-settings` from this flake's nixpkgs,
-which also ships the default theme and config the applets read.
+Ghaf's COSMIC applets have to use the same libcosmic as the native applets of the
+COSMIC release they run on. A newer one reads theme and config keys the desktop does
+not provide; an older one lacks fixes the desktop relies on. For every Rust package
+whose `Cargo.lock` contains `libcosmic`, the lock file is therefore rebuilt from the
+`Cargo.lock` of `cosmic-applets` in this flake's nixpkgs. That pins `libcosmic` and
+every git crate it needs; only the crates.io dependencies are then updated.
 
 update-deps does not bump flake inputs, so run it **after** `nix flake update`
 to pick up a new COSMIC release.

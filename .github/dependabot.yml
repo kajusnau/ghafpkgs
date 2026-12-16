@@ -39,6 +39,6 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # Pinned to nixpkgs' cosmic-settings by update-deps (see Cargo.toml)
+      # Pinned to nixpkgs' cosmic-applets by update-deps (see Cargo.toml)
       - dependency-name: libcosmic
       - dependency-name: cosmic-panel-config
